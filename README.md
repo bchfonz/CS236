@@ -1,6 +1,6 @@
 ## CS236 — 2022-2023 (Winter) — Labs & Projects Overview
 
-This repository contains student work for a CS236 class across several labs and projects. Each folder corresponds to a lab or multi-part project. The purpose of this README is to give a quick overview of what each folder contains and a short explanation of the role of the main source files.
+This repository contains student work for the CS 236 "Discrete Structures" class taught at BYU. Each folder corresponds to a lab or multi-part project. The purpose of this README is to give a quick overview of what each folder contains and a short explanation of the role of the main source files.
 
 Files/folders described below are those attached with the assignment. If you want extra detail (for example doc comments or sample outputs embedded from tests), tell me which folder and I can expand this README.
 
@@ -150,13 +150,3 @@ cd "./proj3"
 If `run-tests.sh` is not executable, make it executable with `chmod +x run-tests.sh` then run it.
 
 ---
-
-## Notes & next steps
-
-- If you want, I can expand any project section to include: a file-by-file detailed description with public API (classes/methods) extracted from the headers.
-- I can also generate a short developer guide for how to build and run each project (compiler flags used when these were built, common runtime options, or sample commands for test files).
-- If you want the README to include sample outputs or to be tailored for a GitHub repo (badges, license, build status), tell me which additions you prefer.
-
----
-
-If you'd like me to continue, choose one of the options above and I'll update the README or add supporting docs.
