@@ -1,0 +1,268 @@
+Dependency Graph
+R0:R0
+R1:R0,R1
+R2:R1
+R3:R1
+R4:R1,R3,R4
+R5:R3,R4
+R6:R3,R4
+
+Rule Evaluation
+SCC: R0
+marriedTo(X,Y) :- marriedTo(Y,X).
+  A='Anne', B='Fred'
+  A='Bea', B='Zed'
+  A='Jan', B='Ned'
+  A='Jane', B='Tim'
+  A='Jill', B='Jack'
+  A='Kim', B='Dan'
+
+marriedTo(X,Y) :- marriedTo(Y,X).
+
+2 passes: R0
+SCC: R1SCC: R3
+descendantOf(X,Y) :- childOf(X,Y).
+  A='Anna', B='Dan'
+  A='Anna', B='Kim'
+  A='Anne', B='Jill'
+  A='Bill', B='Fred'
+  A='Dan', B='Jan'
+  A='Jill', B='Zed'
+  A='Lou', B='Jane'
+  A='Mary', B='Tim'
+  A='Ned', B='Bea'
+  A='Ron', B='Dan'
+  A='Stan', B='Jan'
+  A='Sue', B='Jack'
+  A='Tim', B='Jack'
+  A='Tom', B='Fred'
+
+1 passes: R3
+SCC: R4
+descendantOf(X,Y) :- childOf(X,Z),descendantOf(Z,Y).
+  A='Anna', B='Jan'
+  A='Anne', B='Zed'
+  A='Mary', B='Jack'
+  A='Ron', B='Jan'
+
+descendantOf(X,Y) :- childOf(X,Z),descendantOf(Z,Y).
+
+2 passes: R4
+SCC: R6
+relativeOf(X,Y) :- descendantOf(X,Z),descendantOf(Y,Z).
+  A='Anna', B='Anna'
+  A='Anna', B='Dan'
+  A='Anna', B='Ron'
+  A='Anna', B='Stan'
+  A='Anne', B='Anne'
+  A='Anne', B='Jill'
+  A='Bill', B='Bill'
+  A='Bill', B='Tom'
+  A='Dan', B='Anna'
+  A='Dan', B='Dan'
+  A='Dan', B='Ron'
+  A='Dan', B='Stan'
+  A='Jill', B='Anne'
+  A='Jill', B='Jill'
+  A='Lou', B='Lou'
+  A='Mary', B='Mary'
+  A='Mary', B='Sue'
+  A='Mary', B='Tim'
+  A='Ned', B='Ned'
+  A='Ron', B='Anna'
+  A='Ron', B='Dan'
+  A='Ron', B='Ron'
+  A='Ron', B='Stan'
+  A='Stan', B='Anna'
+  A='Stan', B='Dan'
+  A='Stan', B='Ron'
+  A='Stan', B='Stan'
+  A='Sue', B='Mary'
+  A='Sue', B='Sue'
+  A='Sue', B='Tim'
+  A='Tim', B='Mary'
+  A='Tim', B='Sue'
+  A='Tim', B='Tim'
+  A='Tom', B='Bill'
+  A='Tom', B='Tom'
+
+1 passes: R6
+SCC: R5
+ancestorOf(X,Y) :- descendantOf(Y,X).
+  A='Bea', B='Ned'
+  A='Dan', B='Anna'
+  A='Dan', B='Ron'
+  A='Fred', B='Bill'
+  A='Fred', B='Tom'
+  A='Jack', B='Mary'
+  A='Jack', B='Sue'
+  A='Jack', B='Tim'
+  A='Jan', B='Anna'
+  A='Jan', B='Dan'
+  A='Jan', B='Ron'
+  A='Jan', B='Stan'
+  A='Jane', B='Lou'
+  A='Jill', B='Anne'
+  A='Kim', B='Anna'
+  A='Tim', B='Mary'
+  A='Zed', B='Anne'
+  A='Zed', B='Jill'
+
+1 passes: R5
+SCC: R2
+siblingOf(X,Y) :- childOf(X,Z),childOf(Y,Z).
+  A='Anna', B='Anna'
+  A='Anna', B='Ron'
+  A='Anne', B='Anne'
+  A='Bill', B='Bill'
+  A='Bill', B='Tom'
+  A='Dan', B='Dan'
+  A='Dan', B='Stan'
+  A='Jill', B='Jill'
+  A='Lou', B='Lou'
+  A='Mary', B='Mary'
+  A='Ned', B='Ned'
+  A='Ron', B='Anna'
+  A='Ron', B='Ron'
+  A='Stan', B='Dan'
+  A='Stan', B='Stan'
+  A='Sue', B='Sue'
+  A='Sue', B='Tim'
+  A='Tim', B='Sue'
+  A='Tim', B='Tim'
+  A='Tom', B='Bill'
+  A='Tom', B='Tom'
+
+1 passes: R2
+
+Query Evaluation
+marriedTo('Bea','Zed')? Yes(1)
+childOf('Jill','Bea')? No
+siblingOf('Ron','Anna')? Yes(1)
+siblingOf('Tim','Sue')? Yes(1)
+siblingOf('Tim',X)? Yes(2)
+  X='Sue'
+  X='Tim'
+descendantOf('Lou','Zed')? No
+descendantOf('Zed','Lou')? No
+descendantOf('Lou',X)? Yes(1)
+  X='Jane'
+ancestorOf('Tom','Bea')? No
+ancestorOf('Bea','Tom')? No
+ancestorOf('Bea',X)? Yes(1)
+  X='Ned'
+relativeOf('Mary','Lou')? No
+relativeOf('Mary','Bill')? No
+relativeOf('Mary','Anna')? No
+relativeOf('Mary','Kim')? No
+marriedTo(Y,'Jan')? Yes(1)
+  Y='Ned'
+childOf(Y,'Jack')? Yes(2)
+  Y='Sue'
+  Y='Tim'
+siblingOf(Y,X)? Yes(21)
+  Y='Anna', X='Anna'
+  Y='Anna', X='Ron'
+  Y='Anne', X='Anne'
+  Y='Bill', X='Bill'
+  Y='Bill', X='Tom'
+  Y='Dan', X='Dan'
+  Y='Dan', X='Stan'
+  Y='Jill', X='Jill'
+  Y='Lou', X='Lou'
+  Y='Mary', X='Mary'
+  Y='Ned', X='Ned'
+  Y='Ron', X='Anna'
+  Y='Ron', X='Ron'
+  Y='Stan', X='Dan'
+  Y='Stan', X='Stan'
+  Y='Sue', X='Sue'
+  Y='Sue', X='Tim'
+  Y='Tim', X='Sue'
+  Y='Tim', X='Tim'
+  Y='Tom', X='Bill'
+  Y='Tom', X='Tom'
+descendantOf(Y,X)? Yes(18)
+  Y='Anna', X='Dan'
+  Y='Anna', X='Jan'
+  Y='Anna', X='Kim'
+  Y='Anne', X='Jill'
+  Y='Anne', X='Zed'
+  Y='Bill', X='Fred'
+  Y='Dan', X='Jan'
+  Y='Jill', X='Zed'
+  Y='Lou', X='Jane'
+  Y='Mary', X='Jack'
+  Y='Mary', X='Tim'
+  Y='Ned', X='Bea'
+  Y='Ron', X='Dan'
+  Y='Ron', X='Jan'
+  Y='Stan', X='Jan'
+  Y='Sue', X='Jack'
+  Y='Tim', X='Jack'
+  Y='Tom', X='Fred'
+ancestorOf(Y,X)? Yes(18)
+  Y='Bea', X='Ned'
+  Y='Dan', X='Anna'
+  Y='Dan', X='Ron'
+  Y='Fred', X='Bill'
+  Y='Fred', X='Tom'
+  Y='Jack', X='Mary'
+  Y='Jack', X='Sue'
+  Y='Jack', X='Tim'
+  Y='Jan', X='Anna'
+  Y='Jan', X='Dan'
+  Y='Jan', X='Ron'
+  Y='Jan', X='Stan'
+  Y='Jane', X='Lou'
+  Y='Jill', X='Anne'
+  Y='Kim', X='Anna'
+  Y='Tim', X='Mary'
+  Y='Zed', X='Anne'
+  Y='Zed', X='Jill'
+relativeOf(Y,X)? Yes(35)
+  Y='Anna', X='Anna'
+  Y='Anna', X='Dan'
+  Y='Anna', X='Ron'
+  Y='Anna', X='Stan'
+  Y='Anne', X='Anne'
+  Y='Anne', X='Jill'
+  Y='Bill', X='Bill'
+  Y='Bill', X='Tom'
+  Y='Dan', X='Anna'
+  Y='Dan', X='Dan'
+  Y='Dan', X='Ron'
+  Y='Dan', X='Stan'
+  Y='Jill', X='Anne'
+  Y='Jill', X='Jill'
+  Y='Lou', X='Lou'
+  Y='Mary', X='Mary'
+  Y='Mary', X='Sue'
+  Y='Mary', X='Tim'
+  Y='Ned', X='Ned'
+  Y='Ron', X='Anna'
+  Y='Ron', X='Dan'
+  Y='Ron', X='Ron'
+  Y='Ron', X='Stan'
+  Y='Stan', X='Anna'
+  Y='Stan', X='Dan'
+  Y='Stan', X='Ron'
+  Y='Stan', X='Stan'
+  Y='Sue', X='Mary'
+  Y='Sue', X='Sue'
+  Y='Sue', X='Tim'
+  Y='Tim', X='Mary'
+  Y='Tim', X='Sue'
+  Y='Tim', X='Tim'
+  Y='Tom', X='Bill'
+  Y='Tom', X='Tom'
+marriedTo('Dan',X)? Yes(1)
+  X='Kim'
+marriedTo('Ned',X)? Yes(1)
+  X='Jan'
+childOf('Anna',X)? Yes(2)
+  X='Dan'
+  X='Kim'
+childOf(Y,'Dan')? Yes(2)
+  Y='Anna'
+  Y='Ron'
